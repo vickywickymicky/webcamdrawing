@@ -12,15 +12,15 @@ var spotImg;
 var threshold = 0.05; // *** change sensitivity (decimal between 0 - 1) lower value = more sensitive
 var grid;
 
-let pixelCam;
-let pixelSize = 10; 
+let pixelCam; // changing the camera into a pixelated version
+let pixelSize = 10; // changing pixel size
 
 let zucchini; // added zucchini image to be my shape 
 
-// Load the image.
 function preload() {
   zucchini = loadImage('zucchini.jpg');
 }
+
 function setup() {
   createCanvas(windowWidth, windowHeight);
   pixelDensity(1);
@@ -35,7 +35,7 @@ function draw() {
   background(120);
 
   camera.loadPixels();
-  if (camera.pixels.length === 0) return;
+  if (camera.pixels.length === 0) return; 
 
   pixelCam.copy(
   camera,
@@ -43,9 +43,9 @@ function draw() {
   0, 0, pixelCam.width, pixelCam.height
 );
 
-noSmooth();
+noSmooth(); // making the pixels crisp
 image(pixelCam, 0, 0, 1280, 720);
-filter(INVERT);
+filter(INVERT); // inverting camera color
   camera.loadPixels();
 
   var smallW = camera.width / 4;
@@ -137,8 +137,7 @@ var Grid = function (_w, _h) {
 
   for (var i = 0; i < this.arrayLength; i++) {
     this.colorArray.push(
-      color(0, 237, 36, 150) // *** set colours of the points
-      //lerpColor(color(0, 237, 36, 150), color(5, 31, 11, 10), 0.0009 * i) // transitions between two different colors
+      color(0, 237, 36, 150) // *** set colours of the points // actually can i delete this chunk 
     );
   }
 
@@ -181,7 +180,6 @@ var Grid = function (_w, _h) {
 
         if (this.noteStates[noteIndex] > 0) {
           fill(this.colorArray[noteIndex]);
-          //image(img, posX, posY, camera.width / 20, camera,height / 20)
           image(zucchini ,posX, posY, camera.width / 10, camera.height / 10); // *** change shape of point; change to image (img, posX, posY, width, height) ref to p5.js
         }
       }
